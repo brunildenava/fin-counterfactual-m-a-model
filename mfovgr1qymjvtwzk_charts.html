@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>WRDS Basic Event Study Output</title>
+<style> div.zep { height: 500px; width: 800px; } </style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/highcharts-more.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://wrds--www-wharton-upenn-edu.eu1.proxy.openathens.net/static/js/event_study/wevtstdy.js"></script>
+<script type="text/javascript">
+var wrds_params = { start: -2 , end: 2 , retvar: 'cret car bhar', extsubtitle: 'There are      692 events in total with non-missing returns. ', id: 'ticker', group: 'none'};
+var wrds_colors = { grays: ['#aaaaaa','#686868'], rgb: ['#5eb346','#90519b','#0e76bc','#f3753a','#df524e'], rgba: ['rgba(94,179,70,0.15)','rgba(44,81,145,0.15)','rgba(14,118,188,0.15)','rgba(243,117,58,0.15)','rgba(223,82,78,0.15)'] };
+var force_min = 99999999, force_max = -999999999;
+var summary_data = [{x:-2 , cret_mean:-0.078 , car_mean:-0.131 , bhar_mean:-0.131 , lower_bound:-0.266 , upper_bound:0.004 },
+{x:-1 , cret_mean:0.037 , car_mean:-0.072 , bhar_mean:-0.075 , lower_bound:-0.264 , upper_bound:0.119 },
+{x:0 , cret_mean:0.101 , car_mean:-0.096 , bhar_mean:-0.121 , lower_bound:-0.591 , upper_bound:0.4 },
+{x:1 , cret_mean:0.075 , car_mean:-0.178 , bhar_mean:-0.197 , lower_bound:-0.75 , upper_bound:0.394 },
+{x:2 , cret_mean:0.107 , car_mean:-0.259 , bhar_mean:-0.287 , lower_bound:-0.844 , upper_bound:0.325 }];
+$(function () {
+  wevtstdy_error();
+});
+</script>
+</head><body>
+</body>
+</html>
