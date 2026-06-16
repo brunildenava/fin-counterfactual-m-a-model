@@ -1,141 +1,170 @@
 # The Price of Control
 
-**Acquisition Premiums and Market Reactions in Private Equity versus Strategic Acquisitions**
+## Acquisition Premiums and Market Reactions in Private Equity versus Strategic Acquisitions
 
-An empirical study of whether *who buys* a company systematically changes *what is paid* for it and *how the market reacts* — comparing private equity (financial) acquirers with strategic (corporate) acquirers across a global sample of M&A transactions from 2010 to 2022.
+This repository contains the supporting materials for the thesis *The Price of Control: Acquisition Premiums and Market Reactions in Private Equity versus Strategic Acquisitions*. The thesis examines whether private equity acquirers and strategic acquirers differ systematically in acquisition pricing, announcement market reactions, and predicted value creation outcomes.
 
----
+The empirical analysis is based on a global sample of completed mergers and acquisitions transactions announced between 2010 and 2022. The study combines descriptive statistics, multivariate regression analysis, event study methodology, propensity score matching, and regression based counterfactual prediction.
 
-## Overview
+## Research Questions
 
-When a company is sold, two very different buyers may sit across the table: a **strategic acquirer**, buying to hold and integrate, and a **private equity sponsor**, buying to improve and eventually exit. Their incentives differ, so their behaviour should too. This thesis tests that intuition on a large sample and then goes one step further, asking a counterfactual question that the literature rarely addresses directly: *for a given deal, how would the outcome have differed had the other type of buyer executed it?*
+The thesis addresses three main research questions:
 
-The analysis is built around three research questions:
+1. Do private equity acquirers pay lower acquisition premiums than strategic buyers after controlling for observable deal and target characteristics?
 
-1. **Premiums** — Do private equity acquirers systematically pay lower acquisition premiums than strategic buyers, and what deal and target characteristics drive the size of that gap?
-2. **Market reactions** — Does the market react differently to PE versus strategic announcements, and does it penalise *strategic* overpayment more harshly than *financial* overpayment?
-3. **Counterfactual value creation** — Holding observable characteristics constant, can a credible counterfactual estimate what value-creation outcomes would have been under the alternative acquirer type?
+2. Does the stock market react differently to acquisitions announced by listed private equity sponsors and strategic acquirers?
 
-Methodologically, the thesis combines large-sample econometrics (premium regressions, an event study, propensity score matching, and regression-based counterfactual prediction) with six illustrative case studies drawn from the hospitality, technology, pharmaceutical, and consumer sectors across North America and Europe.
+3. Holding observable deal and target characteristics constant, how would predicted outcomes differ if the same transaction had been completed by a different type of acquirer?
 
----
+## Project Summary
 
-## Key Findings
+Private equity and strategic acquirers operate in the same market for corporate control, but they are guided by different economic incentives. Strategic acquirers typically pursue operational integration, long term ownership, and synergy realisation. Private equity acquirers, by contrast, are guided by return discipline, operational improvement, leverage capacity, and eventual exit.
 
-| Question | Result | Strength of evidence |
-|---|---|---|
-| **Premium discount** | Raw premiums are marginally *higher* for PE (39.5% vs 37.7%). Once target characteristics are controlled for, a PE discount of **≈ −5.3 pp** emerges (p < 0.01). | Robust |
-| **Matched estimate** | Propensity-score matching (603 pairs) puts the discount at **≈ −7 pp** (p ≈ 0.004). | Robust |
-| **Comparison-group robustness** | Excluding non-corporate acquirers (investor groups, creditors, etc.) leaves the discount intact and slightly larger, **≈ −6.6 pp** (p < 0.01). | Robust |
-| **Heterogeneity** | The discount concentrates in *larger* (≈ −7.7 pp) and *cash-financed* (≈ −5.8 pp) deals — the classic leveraged-buyout profile. | Shown |
-| **Announcement returns** | Listed PE sponsors earn more favourable average CARs; higher premiums are associated with lower acquirer CARs. | Directional |
-| **Overpayment interaction** | The premium–CAR relationship appears weaker for PE than for strategic buyers, but the interaction is not statistically significant. | Suggestive |
-| **Counterfactual** | The typical PE deal would have carried a **5–7 pp higher** premium under a strategic buyer; the implied effect on returns is positive but imprecise. | Indicative |
-
----
-
-## Repository Structure
-
-```text
-the-price-of-control/
-├── README.md
-├── thesis/
-│   └── The_Price_of_Control.pdf          # full thesis (9 chapters, Appendices A–F)
-├── data/
-│   ├── Augmented_Analytical_Dataset.xlsx  # analytical sample + data dictionary sheet
-│   └── README.md                          # data notes & licensing
-├── code/
-│   ├── 01_data_construction.*             # merge SDC + WRDS, build variables
-│   ├── 02_descriptives.*                  # Tables 1–2
-│   ├── 03_premium_regressions.*           # Tables 3, 3B + Appendix B
-│   ├── 04_event_study.*                   # CAARs, Figure 1, Tables 4–5
-│   ├── 05_propensity_matching.*           # Tables 6–7, Appendix D
-│   └── 06_counterfactual.*                # Table 8, regression-based prediction
-├── figures/
-│   └── caar_announcement.png              # cumulative abnormal return trajectory
-└── results/
-    └── tables/                            # exported regression/matching output
-```
-
-> The `code/` layout above reflects the analytical pipeline described in the thesis; adapt filenames to your own scripts.
-
----
+These differences generate clear theoretical predictions. Strategic acquirers may be willing to pay higher acquisition premiums because they can justify the price through expected synergies. Private equity acquirers, lacking the same operating synergies and constrained by required investment returns, should exhibit greater pricing discipline. The thesis tests whether these theoretical differences are visible in actual transaction data and whether they are reflected in acquirer announcement returns.
 
 ## Data
 
-| Source | Role |
+The main analytical dataset used in the thesis is:
+
+    Augmented_Analytical_Dataset.xlsx
+
+The dataset contains 5,353 completed transactions announced between 2010 and 2022. It includes deal identifiers, announcement dates, target and acquirer information, acquirer type classification, acquisition premiums, deal values, payment method indicators, cross border indicators, target financial controls, valuation multiples, and cumulative abnormal returns where available.
+
+Some underlying data sources may be subject to licensing restrictions. These include commercial databases such as LSEG SDC Platinum, WRDS, CRSP, Datastream, Compustat, Capital IQ, and Worldscope. Users are responsible for ensuring that they have the appropriate permissions before using or redistributing any restricted data.
+
+## Key Variables
+
+| Variable | Description |
 |---|---|
-| **Refinitiv / LSEG SDC Platinum** | Primary deal-level data: deal value, dates, acquirer/target identity and nationality, payment method, premiums, acquisition technique. |
-| **Capital IQ** | Verification of the private equity / financial-sponsor classification and supplementary deal characteristics. |
-| **WRDS Event Study** | Daily abnormal returns and cumulative abnormal returns (market model, CRSP value-weighted benchmark). |
-
-**Sample:** 5,353 completed transactions (Jan 2010 – Dec 2022) — 1,493 private equity and 3,860 strategic acquirers.
-
-The three samples used in the event-study analysis are strictly nested: a **692-event** WRDS extract with complete five-day returns ⊃ the **685-deal** merged CAR sample (30 PE + 655 strategic) ⊃ the **629-deal** regression sample (27 PE + 602 strategic).
-
-### The Augmented Analytical Dataset
-
-`data/Augmented_Analytical_Dataset.xlsx` provides one row per deal with all variables used in the analysis — including the constructed controls (Log Target Sales, EV/EBITDA, EV/Sales, the Unsolicited/hostile dummy, and a non-corporate-acquirer flag) — plus a **Data Dictionary** sheet defining every field and its source.
-
-### Data availability
-
-SDC Platinum, Capital IQ, and WRDS are **licensed, proprietary databases**. The raw vendor data cannot be redistributed. The augmented dataset shares only the derived analytical variables required to follow the results; full reproduction of every figure requires your own institutional access to these providers. Please confirm you are permitted to share any derived extract under your data licences before publishing this repository.
-
----
+| PE_Dummy | Indicator equal to one if the acquirer is classified as a private equity firm or financial sponsor |
+| Listed_PE_Dummy | Indicator equal to one if the private equity sponsor is publicly listed |
+| Premium_4W | Acquisition premium based on the target share price four weeks before announcement |
+| Premium_1W | Acquisition premium based on the target share price one week before announcement |
+| Premium_1D | Acquisition premium based on the target share price one day before announcement |
+| Deal_Value_USDmn | Transaction value in USD millions |
+| Log_Deal_Value | Natural logarithm of deal value |
+| Log_Target_Sales | Natural logarithm of target net sales |
+| EV_EBITDA | Enterprise value to EBITDA multiple |
+| EV_Sales | Enterprise value to sales multiple |
+| Cash_Dummy | Indicator equal to one for all cash transactions |
+| Cross_Border_Dummy | Indicator equal to one for cross border transactions |
+| Unsolicited_Dummy | Indicator equal to one for unsolicited or hostile transactions |
+| CAR | Acquirer cumulative abnormal return around the announcement window |
 
 ## Methodology
 
-- **Acquisition premium** — defined relative to the target price four weeks before announcement; premiums winsorised at the 1st/99th percentiles.
-- **Premium regressions** — OLS on the PE dummy plus deal- and target-level controls, with industry and year fixed effects and standard errors clustered by target industry. Controls are added in stages to show how the coefficient evolves once like is compared with like.
-- **Event study** — market model estimated over 250 trading days ending 30 days before announcement; cumulative abnormal returns measured over the (−2, +2) window, with (−1, +1)/(−5, +5) and a Fama–French three-factor benchmark as robustness checks.
-- **Propensity score matching** — first-stage logit (n = 1,757; pseudo-R² = 0.053); 1:1 nearest-neighbour matching without replacement, 0.05 caliper, yielding 603 matched pairs.
-- **Counterfactual prediction** — the estimated premium and CAR models generate deal-by-deal predictions under the alternative acquirer type.
-- **Case studies** — six named transactions analysed within the same conceptual framework as the large-sample evidence.
+The empirical analysis is organised into five main components.
 
----
+### 1. Descriptive Statistics
 
-## Reproducing the Analysis
+The thesis first compares private equity and strategic acquisitions using summary statistics. These include acquisition premiums, deal value, target characteristics, payment method, cross border status, valuation multiples, and announcement returns.
 
-```bash
-# 1. Clone
-git clone https://github.com/<your-username>/the-price-of-control.git
-cd the-price-of-control
+### 2. Acquisition Premium Regressions
 
-# 2. (If using Python) set up an environment
-pip install -r requirements.txt
+The main regression model estimates the relationship between acquirer type and acquisition premium:
 
-# 3. Run the pipeline in order
-#    Steps 01–06 in code/ rebuild the tables, figure, and matching output.
-```
+    Premium_i = alpha + beta PE_i + gamma X_i + Industry FE + Year FE + epsilon_i
 
-Because the raw inputs are proprietary, the scripts assume you supply SDC/WRDS exports in `data/raw/`. The included `Augmented_Analytical_Dataset.xlsx` reproduces the regression and matching results directly.
+where Premium_i is the acquisition premium, PE_i is the private equity acquirer indicator, and X_i is a vector of observable deal and target controls.
 
----
+The preferred specification includes:
 
-## Citation
+| Control | Purpose |
+|---|---|
+| Log deal value | Controls for transaction size |
+| Log target sales | Controls for target size |
+| EV to EBITDA | Controls for target valuation and profitability profile |
+| EV to sales | Controls for target valuation and growth profile |
+| Cash dummy | Controls for method of payment |
+| Cross border dummy | Controls for international transaction effects |
+| Unsolicited dummy | Controls for hostile or unsolicited deal structure |
+| Industry fixed effects | Controls for sector specific differences |
+| Year fixed effects | Controls for market cycle effects |
 
-```bibtex
-@mastersthesis{priceofcontrol2026,
-  title  = {The Price of Control: Acquisition Premiums and Market Reactions
-            in Private Equity versus Strategic Acquisitions},
-  author = {[Author Name]},
-  school = {Bocconi University},
-  year   = {2026}
-}
-```
+### 3. Robustness Checks
 
----
+The thesis tests whether the main results are robust to alternative specifications, including:
 
-## Author & Acknowledgements
+| Robustness Check | Purpose |
+|---|---|
+| Alternative premium windows | Tests whether results depend on the four week premium measure |
+| Alternative sample definitions | Tests sensitivity to sample construction |
+| Exclusion of non corporate acquirers | Tests whether results are driven by ambiguous strategic acquirer classifications |
+| Subsample analysis by time period | Tests whether effects differ across market environments |
+| Subsample analysis by deal size | Tests whether the premium discount is stronger in larger transactions |
+| Subsample analysis by payment method | Tests whether results differ between cash and non cash transactions |
 
-- **Author:** [Author Name]
-- **Institution:** Bocconi University
-- **Supervisor:** [Supervisor Name]
+### 4. Event Study Analysis
 
-Data accessed via Refinitiv/LSEG SDC Platinum, S&P Capital IQ, and WRDS.
+The event study examines acquirer announcement returns around the transaction announcement date. Cumulative abnormal returns are calculated over a short event window using a market model benchmark.
+
+The event study distinguishes between:
+
+| Group | Description |
+|---|---|
+| Strategic acquirers | Publicly listed corporate acquirers with observable stock returns |
+| Listed private equity sponsors | Publicly listed private equity parent companies such as Blackstone, Apollo, KKR, and Carlyle |
+
+Because most private equity funds are not publicly listed, the private equity event study results apply only to listed sponsors and should not be interpreted as representative of the entire private equity industry.
+
+### 5. Propensity Score Matching and Counterfactual Prediction
+
+The counterfactual analysis uses propensity score matching to pair private equity transactions with comparable strategic acquisitions. The first stage estimates the probability that a transaction is completed by a private equity acquirer, conditional on observable characteristics.
+
+The thesis also uses regression based counterfactual prediction to estimate how acquisition premiums and announcement returns would differ under an alternative acquirer type while holding observable deal and target characteristics constant.
+
+## Main Findings
+
+The main findings of the thesis are as follows:
+
+1. Raw descriptive statistics do not show a private equity premium discount. In unconditional averages, private equity transactions display slightly higher premiums than strategic acquisitions.
+
+2. After controlling for observable deal and target characteristics, private equity acquirers pay significantly lower acquisition premiums than strategic buyers.
+
+3. The preferred regression specification indicates a private equity premium discount of approximately five percentage points.
+
+4. Robustness checks using alternative premium windows and alternative sample definitions support the main premium result.
+
+5. Listed private equity sponsors show more favourable average announcement returns than strategic acquirers, although the small listed private equity sample limits formal inference.
+
+6. Higher acquisition premiums are associated with less favourable acquirer announcement returns, consistent with market concerns about overpayment.
+
+7. Propensity score matching indicates that private equity transactions are associated with lower premiums than comparable strategic transactions.
+
+8. Regression based counterfactual prediction suggests that acquirer type is economically relevant in explaining acquisition outcomes.
+
+
+## Interpretation and Limitations
+
+The analysis should be interpreted with appropriate caution. The results provide evidence of systematic patterns in the data and are consistent with the theoretical prediction that private equity acquirers exhibit greater pricing discipline than strategic acquirers. However, the study is observational and cannot achieve the same level of causal credibility as a randomised experiment.
+
+The main limitations are:
+
+| Limitation | Explanation |
+|---|---|
+| Observable characteristics only | Matching and regression methods can control only for variables available in the data |
+| Unobservable deal factors | Management quality, auction dynamics, bidder private information, and expected synergies cannot be fully captured |
+| Listed sponsor restriction | Private equity CAR results apply only to publicly listed sponsors |
+| Database coverage | Commercial M&A databases may not include abandoned or privately negotiated transactions |
+| Event study horizon | Announcement returns capture short term market reactions, not long term operating performance |
+
+## Academic Contribution
+
+The thesis contributes to the literature by integrating three dimensions of the private equity versus strategic acquirer comparison within a single empirical framework:
+
+1. Acquisition premiums
+2. Announcement market reactions
+3. Counterfactual value creation estimates
+
+By combining regression analysis, event study methodology, propensity score matching, and case study evidence, the thesis provides a more complete view of how acquirer type shapes acquisition behaviour and market outcomes.
+
+## Suggested Citation
+
+If you use this repository or refer to the thesis, please cite it as follows:
+
+    [Nava], [Brunilde Vittoria]. (2026). The Price of Control: Acquisition Premiums and Market Reactions in Private Equity versus Strategic Acquisitions. [Bocconi Commercial University].
+   
 
 ## License
 
-- **Code:** released under the MIT License (see `LICENSE`).
-- **Thesis text and figures:** © [Author Name], all rights reserved.
-- **Vendor data:** subject to the respective SDC Platinum, Capital IQ, and WRDS licence terms; not redistributed here.
+This repository is licensed under MIT license. For details see LICENSE.
